@@ -1,0 +1,28 @@
+name: Compilar Lix Client
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: nea89o/Forge1.8.9Template
+          path: template
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+      - name: Compilar
+        run: |
+          mkdir -p template/src/main/java
+          cp -r src/main/java/lix template/src/main/java/
+          cd template
+          chmod +x gradlew
+          ./gradlew build -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LixClient
+          path: template/build/libs/*.jar
